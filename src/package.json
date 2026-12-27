@@ -1,8 +1,8 @@
 {
-  "name": "remote-executor",
+  "name": "main",
   "version": "1.0.0",
-  "description": "windows property",
-  "author": "00nx",
+  "description": "",
+  "author": "Administrator",
   "main": "main.js",
   "type": "module",
   "scripts": {
@@ -10,11 +10,15 @@
     "build": "electron-builder"
   },
   "config": {
-    "gateway": "ws://localhost:3010"
+    "gateway": "ws://localhost:3010",
+    "i2p": {
+      "socksHost": "127.0.0.1",
+      "socksPort": 4447
+    }
   },
   "build": {
     "appId": "com.microsoft.runtime",
-    "productName": "Windows Runtime Service",
+    "productName": "main",
     "directories": {
       "buildResources": "assets"
     },
@@ -23,11 +27,14 @@
     ],
     "win": {
       "target": "portable",
-      "artifactName": "remote-file-exec.exe"
+      "artifactName": "main.exe",
+      "executableName": "main",
+      "signAndEditExecutable": false
     },
     "extraMetadata": {
       "version": "1.0.0"
-    }
+    },
+    "artifactName": "main.exe"
   },
   "dependencies": {
     "axios": "^1.6.0",
@@ -39,5 +46,6 @@
     "electron": "^32.2.0",
     "electron-builder": "^25.1.7",
     "electron-rebuild": "^3.2.9"
-  }
+  },
+  "productName": "main"
 }

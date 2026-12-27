@@ -155,7 +155,61 @@ electronc2/
 
 > **Unauthorized use against any system or network without consent is illegal and unethical.**
 
+<br>
 
+---
 
+## 🔧 Changes in This Fork
 
+This fork builds on upstream [00nx/orca](https://github.com/00nx/orca) with portability,
+an alternative transport and an interactive shell. Default behaviour is unchanged when
+the new options are left untouched.
+
+### Portable / USB-friendly layout
+- `DATA_DIR` (`config.js`) is anchored to the source file instead of the current working
+  directory, so the project runs from any drive letter or folder (USB stick included).
+- Added launchers: `start_orca.bat` (server + TUI, prefers a bundled `runtime\node`),
+  `build_artifact.bat` (CLI build with an optional gateway argument) and `rebuild_deps.bat`.
+- `runtime/` and `builds/` are git-ignored, and local runtime databases (`data/*.sqlite*`)
+  are kept out of the repository.
+- Full portable guide: [README_USB.md](README_USB.md) (中文).
+
+### Reworked artifact builder (`utils/builder.js`)
+- Builds in place inside `src/` with the existing `src/node_modules`, instead of copying
+  the tree and creating Windows directory junctions — works on FAT32/exFAT drives and is
+  faster. `src/package.json` is always restored afterwards, stale output folders are
+  cleaned automatically.
+- Build-time overrides: `ORCA_GATEWAY` (C2 gateway, e.g. `ws://192.168.1.10:3010` or
+  `ws://<b32>.i2p:3010`), `ORCA_I2P_SOCKS_HOST` / `ORCA_I2P_SOCKS_PORT`.
+- Neutralises PE metadata (generic author/description, repository fields removed),
+  disables the signing/editing step, and streams build output live from a terminal.
+
+### I2P transport (`src/i2p.js`, `utils/i2p.js`)
+- Dependency-free SOCKS5 agent: when the gateway is an `.i2p` destination, the implant
+  tunnels its WebSocket through the local I2P router's SOCKS proxy (default
+  `127.0.0.1:4447`) and never connects to the C2 directly.
+- Operator helpers: `node utils/i2p.js` prints an I2P server-tunnel guide, and `config.js`
+  exposes `I2P.enabled` / `I2P.serverTunnelPort` for the same guide at server boot.
+- The server records the channel (`i2p-tunnel`) for I2P-registered implants instead of a
+  meaningless loopback address.
+
+### Interactive reverse shell
+- New `shell` message type (`open` / `input` / `close`) between server and implant, backed
+  by a persistent `cmd.exe` (or PowerShell) process per session on the same WebSocket.
+- TUI: press `F2` in the device command screen to toggle shell mode; shell output is
+  rendered through a dedicated bus (`subscribeShell` / `pushShell` in `ui/outputBus.js`).
+- Sessions are closed automatically when the device disconnects or the operator leaves
+  command mode.
+
+### Client adjustments (`src/main.js`, `src/package.json`)
+- Command-execution tokens (`cmd.exe`, `powershell.exe`, flags) are decoded at runtime
+  instead of appearing as plaintext strings in the source.
+- Heartbeat interval is jittered (20–40 s) and carries the transport type.
+- Client `package.json` simplified (`productName` / `executableName` / `artifactName` are
+  set from the artifact name at build time, unsigned portable build).
+
+### Documentation
+- [README_USB.md](README_USB.md) — USB/portable usage, build and I2P setup guide (中文).
+- [README_EVASION.md](README_EVASION.md) — reducing false positives in authorized lab
+  environments (中文).
 
