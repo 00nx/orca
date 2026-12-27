@@ -172,7 +172,7 @@ the new options are left untouched.
   `build_artifact.bat` (CLI build with an optional gateway argument) and `rebuild_deps.bat`.
 - `runtime/` and `builds/` are git-ignored, and local runtime databases (`data/*.sqlite*`)
   are kept out of the repository.
-- Full portable guide: [README_USB.md](README_USB.md) (中文).
+- Full portable guide: [README_USB.md](README_USB.md).
 
 ### Reworked artifact builder (`utils/builder.js`)
 - Builds in place inside `src/` with the existing `src/node_modules`, instead of copying
@@ -209,7 +209,7 @@ the new options are left untouched.
   set from the artifact name at build time, unsigned portable build).
 
 ### Documentation
-- [README_USB.md](README_USB.md) — USB/portable usage, build and I2P setup guide (中文).
+- [README_USB.md](README_USB.md) — USB/portable usage, build and I2P setup guide.
 - [README_EVASION.md](README_EVASION.md) — reducing false positives in authorized lab
-  environments (中文).
+  environments.
 
