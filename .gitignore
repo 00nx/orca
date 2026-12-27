@@ -137,3 +137,12 @@ dist
 # Vite logs files
 vite.config.js.timestamp-*
 vite.config.ts.timestamp-*
+
+# Orca portable / build artifacts
+runtime/
+builds/
+
+# Local runtime database
+data/*.sqlite
+data/*.sqlite-shm
+data/*.sqlite-wal
